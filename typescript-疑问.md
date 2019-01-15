@@ -6,7 +6,8 @@
 
 #### ts中 `type a = b | c | d` 语法？
 这个语法常被用来提供 可辨识联合（Discriminated Unions）。一组相似但又可区分的类型，通过类型中的某个核心属性来进行区分。如下: 
-<blockquote>
+
+···
 interface Square {
     kind: "square";
     size: number;
@@ -28,4 +29,4 @@ function area(s: Shape) {
         case "circle": return Math.PI * s.radius ** 2;
     }
 }
-</blockquote>
+```
