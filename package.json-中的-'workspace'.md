@@ -12,6 +12,7 @@
 
 实践:
 在以workspaces的工作方式添加了多个repo后，在其中任意一个中执行yarn install xxx，则会在整个工程的根目录下创建该依赖。同时创建了指向各个repo的symlink。如此各个repo中就不会再报找不到依赖的错误了。
+
 注意: 
 使用此feature需要工程为private，即在最外层的package.json中写入: `"private": true`
 
