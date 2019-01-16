@@ -1,8 +1,27 @@
-- [ ] React$Element 怎么解？
+- [x] React$Element 怎么解？
 
 源码中一堆这样的标识符，又找不到来源。   
 flow 是一个静态类型检测的工具。这样的type放在代码中，如果没有获取其声明的途径，一定是会报错的。  
-flow也无法检测到其类型。它是怎么工作的呢？
+flow也无法检测到其类型。它是怎么工作的呢？  
+嗯，终于找到了。这玩意是在flow中声明的。所以在react的库中无法找到它。  
+位置: flow/lib/react.js:
+```javascript
+declare class React$Element<Config> {
+  type: ReactClass<Config>;
+  props: $PropsOf<Config>;
+  key: ?string;
+  ref: any;
+}
+```    
+ref:  
+https://stackoverflow.com/questions/44374219/what-the-different-between-reactelement-and-reactelement
+https://github.com/facebook/flow/blob/02e59773c2941fc05492d551c59f4929e12908d0/lib/react.js#L109-L119  
+
+***
+
+- [x] 但在工程中依然无法即时地看到这个类型的提示，有办法实现么？
+
+将flow中的代码放在react/packages/shared目录中，可以了
 
 ***
 
