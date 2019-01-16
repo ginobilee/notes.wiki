@@ -7,6 +7,7 @@ flow也无法检测到其类型。它是怎么工作的呢？
 ***
 
 - [x] react 源码中无法提示变量或标识符的类型  
+
 在vscode里查看react 的源码，始终无法设置类型提示的功能。安装 flow language support插件后，还是如此。  
 看flow的官方说明，flow是在开发者install了flow-bin后，手动run起一个flow服务，这个服务会进行类型的检测。  
 所以需要flow init和run flow两个步骤。  
@@ -14,10 +15,12 @@ flow也无法检测到其类型。它是怎么工作的呢？
 但在执行了这个脚本后，仍然没有提示。why?  
 ***  
 - [x] 新建工程尝试flow  
+
 于是新建了一个工程来尝试flow。按照其官方说明，执行`yarn flow init`, 生成.flowconfig；然后`yarn run flow`，就启动flow检测服务。这时在工程中编辑带flow的类型接口(vscode中安装了flow language support插件)，确实会提示type的声明。
 
 ***
 
 - [x] 所以为什么在react的源码中没有成功显示？  
+
 奇怪。我新起了一个目录来放react的工程，然后执行 `yarn` 和 `yarn flow fire`。结果就可以显示类型信息了。  
 十分奇怪。因为我回到之前的工程，重复上述流程，仍然不会显示...
